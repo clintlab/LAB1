@@ -1,0 +1,23 @@
+name: Keep All 9 Streamlit Apps Awake
+
+on:
+  schedule:
+    - cron: '0 */8 * * *' # Runs automatically every 8 hours
+  workflow_dispatch:      # Lets you test it manually anytime
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: gpenessot/streamlit-keep-alive@v1
+        with:
+          app-urls: |
+            https://lab1ee.streamlit.app
+            https://lab2ee.streamlit.app
+            https://lab3ee.streamlit.app
+            https://lab4ee.streamlit.app
+            https://lab5ee.streamlit.app
+            https://lab6ee.streamlit.app
+            https://lab7ee.streamlit.app
+            https://lab8ee.streamlit.app
+            https://capsuleproject.streamlit.app
